@@ -1,4 +1,4 @@
-# X Popup Annoyance Blocker
+# Popup Annoyance Blocker for X
 
 A tiny browser extension for **Chrome**, **Firefox**, and **Firefox for Android** that
 dismisses the popups x.com forces on (mostly logged-out) visitors — the
@@ -183,7 +183,7 @@ npm test         # end-to-end test against the real x.com (see below)
 
 1. Bump `version` in `extension/manifest.json` (the store only accepts a
    higher version than the published one).
-2. `npm run build` and upload `dist/x_popup_annoyance_blocker-<version>.zip`
+2. `npm run build` and upload `dist/popup_annoyance_blocker_for_x-<version>.zip`
    in the [developer dashboard](https://chrome.google.com/webstore/devconsole).
 3. The listing text, privacy answers and screenshots to paste in are in
    `chrome/listing.md`. Keep it in step with `amo/metadata.json` by hand.

@@ -10,7 +10,7 @@ The summary shown under the name comes from `description` in
 
 ## Package
 
-Upload the zip from `npm run build` (`dist/x_popup_annoyance_blocker-<version>.zip`).
+Upload the zip from `npm run build` (`dist/popup_annoyance_blocker_for_x-<version>.zip`).
 Chrome writes a `_metadata/` folder into `extension/` when you load it
 unpacked; the store rejects packages containing it, so the build leaves it
 out (`webExt.ignoreFiles` in `package.json`).
@@ -42,7 +42,7 @@ If you click "Log in" or "Sign up" yourself, that dialog stays open, so you can 
 
 PRIVACY
 
-It only runs on x.com and twitter.com, collects no data and sends nothing anywhere. It needs access to those sites to rewrite app-store redirect links back to normal x.com links.
+It only runs on x.com and twitter.com, collects no data and sends nothing to the developer or anyone else. The only thing it fetches itself is the full-size version of a photo you open, from X's own image server. It needs access to those sites to rewrite app-store redirect links back to normal x.com links.
 
 Also available for Firefox on desktop and Android. Open source under the Apache 2.0 licence: github.com/daaain/X-popup-annoyance-blocker
 
@@ -79,7 +79,7 @@ On phones, x.com sends tweet links through m.x.com / m.twitter.com with a launch
 **Host permission justification:**
 
 ```text
-The extension only runs on x.com and twitter.com (and their subdomains). Its content script dismisses the sign-up, log-in and install-the-app popups those sites show and makes the page scroll again, and the host access lets its redirect rules turn app-store links on those sites back into normal post links. It only changes how these pages behave and reads or sends no data.
+The extension only runs on x.com and twitter.com (and their subdomains). Its content script dismisses the sign-up, log-in and install-the-app popups those sites show and makes the page scroll again, and the host access lets its redirect rules turn app-store links on those sites back into normal post links. It only changes how these pages behave, and collects or sends no data. The only request it makes itself is for the full-size version of a photo the user opens, from X's image server (pbs.twimg.com).
 ```
 
 **Remote code:** No, I am not using remote code.
