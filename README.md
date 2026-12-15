@@ -142,8 +142,8 @@ From source, temporary (for testing): `about:debugging#/runtime/this-firefox` �
 Permanent installs need a signed build. `npm run sign` submits the
 extension to [addons.mozilla.org](https://addons.mozilla.org/developers/) as
 an unlisted ("self-distribution") add-on and saves the signed `.xpi` in
-`dist/` (free, no public listing; needs AMO API credentials in
-`WEB_EXT_API_KEY` / `WEB_EXT_API_SECRET`). Install it via `about:addons` →
+`dist/` (free, no public listing; needs the
+[AMO API credentials](#addonsmozillaorg-api-credentials)). Install it via `about:addons` →
 ⚙ → **Install Add-on From File…**. The manifest already carries the required `browser_specific_settings`
 (including `data_collection_permissions: none`) and passes `web-ext lint`
 with zero warnings.
@@ -166,6 +166,29 @@ npm run build    # dist/*.zip for store submission
 npm run icons    # regenerate the PNG icons from extension/icons/icon.svg
 npm test         # end-to-end test against the real x.com (see below)
 ```
+
+### addons.mozilla.org API credentials
+
+Signing and releasing need API credentials from
+<https://addons.mozilla.org/developers/addon/api/key/> (if you've lost the
+secret, generate new credentials there, which revokes the old ones). Set the
+key ("JWT issuer") in your shell, for example in `~/.zshrc`:
+
+```sh
+export WEB_EXT_API_KEY='user:12345:678'
+```
+
+On macOS, keep the secret ("JWT secret") in the keychain rather than in a
+file. This asks for it twice and stores it:
+
+```sh
+security add-generic-password -a "$USER" -s addons.mozilla.org-api-secret -w
+```
+
+`npm run sign`, `sign:listed` and `amo:listing` read it from there only
+when they run (`scripts/with-amo-secret.mjs`). To replace it, add `-U` to
+the same command. On other systems, `export WEB_EXT_API_SECRET='...'`
+before signing instead.
 
 ### Releasing on addons.mozilla.org
 
