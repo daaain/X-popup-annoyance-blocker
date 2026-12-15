@@ -1,4 +1,4 @@
-// X Popup Annoyance Blocker
+// Popup Annoyance Blocker for X
 //
 // x.com currently ships two frontends, and the mobile variants are the most
 // aggressive:

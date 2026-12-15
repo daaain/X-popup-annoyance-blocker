@@ -1,4 +1,4 @@
-# X Popup Annoyance Blocker
+# Popup Annoyance Blocker for X
 
 A tiny browser extension for **Chrome**, **Firefox**, and **Firefox for Android** that
 dismisses the popups x.com forces on (mostly logged-out) visitors — the
@@ -129,7 +129,7 @@ every overlay still on screen — so an unhandled popup can be reported exactly.
 1. `chrome://extensions` → enable **Developer mode**.
 2. **Load unpacked** → select the `extension/` folder.
 
-(For the Chrome Web Store you'd upload the zip from `npm run build`.)
+(Chrome writes a `_metadata/` folder into `extension/` when loaded unpacked. It's git-ignored and left out of builds.)
 
 ### Firefox (desktop and Android)
 
@@ -178,6 +178,15 @@ npm test         # end-to-end test against the real x.com (see below)
    in `amo/screenshots.json` (replacing the existing ones), which `web-ext`
    can't do. It also updates the listing text, so after editing only
    `amo/metadata.json` you can run it without releasing a new version.
+
+### Releasing on the Chrome Web Store
+
+1. Bump `version` in `extension/manifest.json` (the store only accepts a
+   higher version than the published one).
+2. `npm run build` and upload `dist/popup_annoyance_blocker_for_x-<version>.zip`
+   in the [developer dashboard](https://chrome.google.com/webstore/devconsole).
+3. The listing text, privacy answers and screenshots to paste in are in
+   `chrome/listing.md`. Keep it in step with `amo/metadata.json` by hand.
 
 ### How the e2e test works
 
