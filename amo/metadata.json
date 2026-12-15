@@ -18,7 +18,7 @@
   "version": {
     "license": "Apache-2.0",
     "release_notes": {
-      "en-GB": "- Clicking a photo in a post now shows it full size instead of reloading the post. Swipe, use the arrow buttons or the arrow keys to see the other photos of a post, and click anywhere or press Back to close it.\n- The video player's full screen button works instead of reloading the post. Its picture-in-picture button no longer reloads the post either; in Firefox it points to Firefox's own picture-in-picture control."
+      "en-GB": "- Renamed to Popup Annoyance Blocker for X. It works exactly as before."
     }
   }
 }
