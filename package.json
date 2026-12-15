@@ -18,5 +18,11 @@
   "devDependencies": {
     "playwright": "^1.49.0",
     "web-ext": "^10.6.0"
+  },
+  "webExt": {
+    "ignoreFiles": [
+      "_metadata",
+      "icons/icon.svg"
+    ]
   }
 }
